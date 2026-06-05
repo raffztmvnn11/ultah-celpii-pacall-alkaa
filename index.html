@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+
+/* LOVE ANIMATION */
+
+.love{
+    position:absolute;
+    color:#fff;
+    font-size:25px;
+    animation:fall 6s linear infinite;
+    opacity:.8;
+}
+
+@keyframes fall{
+
+0%{
+    transform:translateY(-10vh) rotate(0);
+}
+
+100%{
+    transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+
+
+/* LAYER */
+
+.layer{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:absolute;
+}
+
+
+
+/* AMPLOP */
+
+.envelope{
+    width:260px;
+    height:180px;
+    background:#fff;
+    position:relative;
+    cursor:pointer;
+    border-radius:15px;
+    box-shadow:0 0 40px white;
+    animation:bounce 2s infinite;
+}
+
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-15px);
+}
+
+}
+
+
+.envelope:before{
+
+content:"";
+position:absolute;
+top:0;
+border-left:130px solid transparent;
+border-right:130px solid transparent;
+border-top:90px solid #ff4f81;
+
+}
+
+
+.envelope h2{
+
+position:absolute;
+bottom:30px;
+width:100%;
+text-align:center;
+color:#ff4f81;
+
+}
+
+
+/* INPUT */
+
+#nameBox{
+
+display:none;
+text-align:center;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px white;
+
+}
+
+
+input{
+
+padding:12px;
+border-radius:20px;
+border:2px solid pink;
+outline:none;
+
+}
+
+
+button{
+
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+
+}
+
+
+
+/* SLIDER */
+
+
+#content{
+
+display:none;
+width:100%;
+height:100%;
+color:white;
+text-align:center;
+
+}
+
+
+.card{
+
+width:320px;
+background:white;
+color:#ff4f81;
+border-radius:25px;
+padding:15px;
+box-shadow:0 0 40px white;
+animation:show 1s;
+
+}
+
+
+@keyframes show{
+
+from{
+transform:scale(.5);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+
+.card img{
+
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+
+}
+
+
+.text{
+
+padding:15px;
+font-size:18px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<!-- MUSIK -->
+<audio id="music" loop>
+<source src="lagu.mp3">
+</audio>
+
+
+
+<div id="hearts"></div>
+
+
+
+<!-- LAYER 1 -->
+
+<div class="layer" id="first">
+
+
+<div class="envelope" onclick="openEnvelope()">
+
+<h2>💌 Klik Aku 💌</h2>
+
+</div>
+
+
+<div id="nameBox">
+
+<h2>Masukkan Nama ❤️</h2>
+
+<input id="name" placeholder="Nama kamu">
+
+<br>
+
+<button onclick="start()">Buka Surat</button>
+
+</div>
+
+
+</div>
+
+
+
+
+<!-- LAYER 2 -->
+
+
+<div class="layer" id="content">
+
+
+<div class="card">
+
+
+<img id="photo">
+
+
+<h2 id="title"></h2>
+
+
+<p class="text" id="words"></p>
+
+
+
+<button onclick="prev()">⬅</button>
+
+<button onclick="next()">➡</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let person="Sayang";
+
+
+let slides=[
+
+{
+img:"https://files.catbox.moe/yybs6k.jpg",
+text:"Selamat ulang tahun ❤️ Semoga hari ini menjadi awal kebahagiaan baru untukmu."
+},
+
+{
+img:"https://files.catbox.moe/rwtt1d.jpg",
+text:"Terima kasih sudah hadir dan membuat hari-hariku jauh lebih berwarna."
+},
+
+{
+img:"https://files.catbox.moe/2k6l0q.jpg",
+text:"Aku mungkin tidak sempurna, tapi aku selalu ingin melihat mu tersenyum, jangan pernah merasa bosan sama aku yah."
+},
+
+{
+img:"https://files.catbox.moe/xqaa2n.jpg",
+text:"Semoga semua impianmu tercapai dan terwujud, aku selalu mencintai mu setiap waktu."
+},
+
+{
+img:"https://files.catbox.moe/5as70z.jpg",
+text:"Jangan lupa bahwa ada seseorang yang selalu mendoakanmu setiap hari ❤️"
+},
+
+{
+img:"https://files.catbox.moe/mgi62l.jpg",
+text:"Sekali lagi selamat ulang tahun. Tetap jadi orang hebat yang aku kenal 💕"
+}
+
+];
+
+
+let index=0;
+
+
+
+function openEnvelope(){
+
+document.querySelector(".envelope").style.display="none";
+
+document.getElementById("nameBox").style.display="block";
+
+}
+
+
+
+function start(){
+
+
+person=document.getElementById("name").value;
+
+
+if(person==""){
+person="Sayang";
+}
+
+
+document.getElementById("first").style.display="none";
+
+document.getElementById("content").style.display="flex";
+
+
+document.getElementById("music").play();
+
+
+showSlide();
+
+
+}
+
+
+
+
+
+function showSlide(){
+
+let s=slides[index];
+
+
+document.getElementById("photo").src=s.img;
+
+
+document.getElementById("title").innerHTML=
+"Happy Birthday "+person+" ❤️";
+
+
+document.getElementById("words").innerHTML=s.text;
+
+
+}
+
+
+
+
+function next(){
+
+index++;
+
+if(index>=slides.length){
+index=0;
+}
+
+showSlide();
+
+}
+
+
+
+
+function prev(){
+
+index--;
+
+if(index<0){
+index=slides.length-1;
+}
+
+showSlide();
+
+}
+
+
+
+
+
+// LOVE SPAWN
+
+setInterval(()=>{
+
+
+let heart=document.createElement("div");
+
+heart.className="love";
+
+heart.innerHTML="❤️";
+
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=
+(3+Math.random()*5)+"s";
+
+
+document.body.appendChild(heart);
+
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+
+
+},300);
+
+
+
+</script>
+
+
+</body>
+</html>
